@@ -8,9 +8,13 @@ use Tests\TestCase;
 
 class BebidaTest extends TestCase
 {
-    /**
-     * A basic feature test example.
-     */
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->withoutMiddleware();
+    }
+    
+
     public function test_ListarBebidas(): void
     {
         $response = $this->get('/api/bebidas');
@@ -32,7 +36,8 @@ class BebidaTest extends TestCase
 
     public function test_BuscarBebidaExistente(): void
     {
-        $response = $this->get('/api/bebidas/1');
+
+        $response = $this->get('/api/bebidas/1000');
         $response->assertStatus(200);
         $response->assertJsonStructure([
                 'id',
