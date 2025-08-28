@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Bebida;
 
 class DatabaseSeeder extends Seeder
 {
@@ -13,11 +14,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        Bebida::factory(20)->create();
+        Bebida::factory(3)->create([
+            'tipo' => 'gaseosa',
+            'marca' => 'coca-cola'
         ]);
+        Bebida::factory(20)->create([
+            'deleted_at' => now()
+        ]);
+
+
+
+
+        
     }
 }
